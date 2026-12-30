@@ -155,6 +155,7 @@ function App() {
               <a href="#menu" className="primary-button">
                 Explore Our Menu ↗
               </a>
+
               <a href="#about" className="text-button">
                 Discover Our Story
               </a>
@@ -171,9 +172,14 @@ function App() {
         <section className="intro section-padding reveal" id="about">
           <div className="intro-image">
             <img
-              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=75"
               alt="A selection of freshly prepared dishes"
+              width="700"
+              height="869"
+              loading="lazy"
+              decoding="async"
             />
+
             <div className="image-note">Made fresh. Served warm.</div>
           </div>
 
@@ -210,6 +216,7 @@ function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow green">MADE WITH LOVE</p>
+
               <h2>
                 Something delicious <em>awaits.</em>
               </h2>
@@ -243,10 +250,14 @@ function App() {
               <article className="dish-card" key={dish.name}>
                 <div className="dish-image">
                   <img
-                    src={`https://images.unsplash.com/${dish.image}?w=700`}
+                    src={`https://images.unsplash.com/${dish.image}?auto=format&fit=crop&w=600&q=75`}
                     alt={`${dish.name} – sample menu dish`}
+                    width="600"
+                    height="400"
                     loading="lazy"
+                    decoding="async"
                   />
+
                   <span>{dish.category}</span>
                 </div>
 
@@ -287,27 +298,39 @@ function App() {
 
           <div className="gallery-grid">
             <img
-              src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
               alt="A colourful prepared meal"
+              width="700"
+              height="467"
               loading="lazy"
+              decoding="async"
             />
 
             <img
-              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
               alt="A fresh food bowl"
+              width="700"
+              height="467"
               loading="lazy"
+              decoding="async"
             />
 
             <img
-              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800"
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
               alt="A selection of restaurant-style dishes"
+              width="700"
+              height="467"
               loading="lazy"
+              decoding="async"
             />
 
             <img
-              src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800"
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
               alt="A food photograph from the Coastal Bites gallery"
+              width="700"
+              height="467"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </section>
@@ -360,7 +383,9 @@ function App() {
 
         <p>Inspired by the flavours of Goa.</p>
 
-        <p>© 2026 Coastal Bites. Website concept for demonstration.</p>
+        <p>
+          © 2026 Coastal Bites. Website concept for demonstration.
+        </p>
       </footer>
     </div>
   );
