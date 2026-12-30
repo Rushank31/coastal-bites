@@ -1,7 +1,7 @@
 :root {
   --green: #263f30;
   --cream: #faf8f2;
-  --orange: #c17c4c;
+  --orange: #99552f;
   --text: #526055;
 }
 
@@ -26,7 +26,7 @@
 }
 
 .logo {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 27px;
   font-weight: 700;
   color: var(--green);
@@ -44,7 +44,7 @@
 .nav-links a {
   font-size: 13px;
   color: var(--text);
-  transition: color .2s;
+  transition: color 0.2s;
 }
 
 .nav-links a:hover {
@@ -58,7 +58,7 @@
   color: white;
   padding: 15px 23px;
   font-size: 12px;
-  transition: .3s;
+  transition: background-color 0.25s ease;
 }
 
 .nav-button:hover,
@@ -72,13 +72,14 @@
   background: none;
   font-size: 25px;
   color: var(--green);
+  cursor: pointer;
 }
 
 /* HERO SECTION */
 
 .hero {
-  content-visibility: visible;
   min-height: 650px;
+  background-color: #263f30;
   background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=75");
   background-position: center;
   background-size: cover;
@@ -95,14 +96,16 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(20, 35, 26, .85),
-    rgba(20, 35, 26, .15)
+    rgba(20, 35, 26, 0.85),
+    rgba(20, 35, 26, 0.15)
   );
+  pointer-events: none;
 }
 
 .hero-content {
   position: relative;
   max-width: 650px;
+  z-index: 1;
 }
 
 .eyebrow {
@@ -118,7 +121,7 @@
 
 .hero h1,
 h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-weight: 500;
 }
 
@@ -131,6 +134,10 @@ h2 {
 em {
   color: var(--orange);
   font-weight: 500;
+}
+
+.hero h1 em {
+  color: #f2b184;
 }
 
 .hero-description {
@@ -151,10 +158,15 @@ em {
   background: var(--orange);
 }
 
+.hero .primary-button:hover {
+  background: #7d4326;
+}
+
 .text-button {
   font-size: 12px;
   border-bottom: 1px solid white;
   padding-bottom: 7px;
+  color: white;
 }
 
 .hero-bottom {
@@ -201,7 +213,7 @@ em {
   background: var(--green);
   color: white;
   padding: 20px 30px;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-style: italic;
 }
 
@@ -276,11 +288,11 @@ em {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .4s;
+  transition: transform 0.35s ease;
 }
 
 .dish-card:hover img {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
 .dish-image span {
@@ -288,6 +300,7 @@ em {
   bottom: 15px;
   left: 15px;
   background: var(--cream);
+  color: var(--green);
   padding: 8px 12px;
   font-size: 10px;
 }
@@ -300,7 +313,7 @@ em {
 }
 
 .dish-info h3 {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 19px;
   margin-bottom: 8px;
 }
@@ -420,7 +433,7 @@ em {
   width: 100%;
   height: 280px;
   object-fit: cover;
-  transition: transform .3s;
+  transition: transform 0.3s ease;
 }
 
 .gallery-grid img:hover {
@@ -454,7 +467,9 @@ em {
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 4px 15px #00000025;
-  transition: .3s;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .whatsapp-button:hover {
@@ -478,7 +493,9 @@ em {
   color: var(--green);
   cursor: pointer;
   font-size: 12px;
-  transition: .3s;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .category-btn:hover,
@@ -634,7 +651,9 @@ em {
 .reveal {
   opacity: 0;
   transform: translateY(35px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
 }
 
 .reveal.is-visible {

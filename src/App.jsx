@@ -62,12 +62,22 @@ const dishes = [
   },
 ];
 
+const galleryImage =
+  "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=55";
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All");
 
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -79,7 +89,8 @@ function App() {
         });
       },
       {
-        threshold: 0.15,
+        threshold: 0.1,
+        rootMargin: "0px 0px 50px 0px",
       }
     );
 
@@ -108,14 +119,16 @@ function App() {
 
         <button
           className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
+          aria-controls="main-navigation"
         >
           {menuOpen ? "✕" : "☰"}
         </button>
 
         <nav
+          id="main-navigation"
           className={menuOpen ? "nav-links active" : "nav-links"}
           aria-label="Main navigation"
         >
@@ -133,7 +146,7 @@ function App() {
 
       <main>
         <section className="hero" id="home">
-          <div className="hero-overlay"></div>
+          <div className="hero-overlay" aria-hidden="true"></div>
 
           <div className="hero-content">
             <p className="eyebrow">
@@ -172,7 +185,13 @@ function App() {
         <section className="intro section-padding reveal" id="about">
           <div className="intro-image">
             <img
-              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=75"
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=55"
+              srcSet="
+                https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=55 400w,
+                https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=55 600w,
+                https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=55 800w
+              "
+              sizes="(max-width: 650px) 88vw, (max-width: 900px) 42vw, 38vw"
               alt="A selection of freshly prepared dishes"
               width="700"
               height="869"
@@ -246,31 +265,41 @@ function App() {
           </div>
 
           <div className="dish-grid">
-            {filteredDishes.map((dish) => (
-              <article className="dish-card" key={dish.name}>
-                <div className="dish-image">
-                  <img
-                    src={`https://images.unsplash.com/${dish.image}?auto=format&fit=crop&w=600&q=75`}
-                    alt={`${dish.name} – sample menu dish`}
-                    width="600"
-                    height="400"
-                    loading="lazy"
-                    decoding="async"
-                  />
+            {filteredDishes.map((dish) => {
+              const imageUrl = `https://images.unsplash.com/${dish.image}?auto=format&fit=crop`;
 
-                  <span>{dish.category}</span>
-                </div>
+              return (
+                <article className="dish-card" key={dish.name}>
+                  <div className="dish-image">
+                    <img
+                      src={`${imageUrl}&w=500&q=55`}
+                      srcSet={`
+                        ${imageUrl}&w=350&q=55 350w,
+                        ${imageUrl}&w=500&q=55 500w,
+                        ${imageUrl}&w=700&q=55 700w
+                      `}
+                      sizes="(max-width: 650px) 88vw, (max-width: 900px) 42vw, 26vw"
+                      alt={`${dish.name}, sample menu dish`}
+                      width="600"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                    />
 
-                <div className="dish-info">
-                  <div>
-                    <h3>{dish.name}</h3>
-                    <p>{dish.description}</p>
+                    <span>{dish.category}</span>
                   </div>
 
-                  <strong>{dish.price}</strong>
-                </div>
-              </article>
-            ))}
+                  <div className="dish-info">
+                    <div>
+                      <h3>{dish.name}</h3>
+                      <p>{dish.description}</p>
+                    </div>
+
+                    <strong>{dish.price}</strong>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <p className="menu-note">
@@ -298,37 +327,37 @@ function App() {
 
           <div className="gallery-grid">
             <img
-              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
+              src={galleryImage}
               alt="A colourful prepared meal"
-              width="700"
-              height="467"
+              width="600"
+              height="400"
               loading="lazy"
               decoding="async"
             />
 
             <img
-              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
+              src={galleryImage}
               alt="A fresh food bowl"
-              width="700"
-              height="467"
+              width="600"
+              height="400"
               loading="lazy"
               decoding="async"
             />
 
             <img
-              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
+              src={galleryImage}
               alt="A selection of restaurant-style dishes"
-              width="700"
-              height="467"
+              width="600"
+              height="400"
               loading="lazy"
               decoding="async"
             />
 
             <img
-              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=75"
-              alt="A food photograph from the Coastal Bites gallery"
-              width="700"
-              height="467"
+              src={galleryImage}
+              alt="Food photography from the Coastal Bites gallery"
+              width="600"
+              height="400"
               loading="lazy"
               decoding="async"
             />
