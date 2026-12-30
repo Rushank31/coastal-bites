@@ -132,7 +132,7 @@ function App() {
       </header>
 
       <main>
-        <section className="hero reveal" id="home">
+        <section className="hero" id="home">
           <div className="hero-overlay"></div>
 
           <div className="hero-content">
