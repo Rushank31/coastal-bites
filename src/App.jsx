@@ -35,7 +35,7 @@ const dishes = [
   {
     name: "Fish Fingers",
     category: "Starters",
-    price: "₹280",
+    price: "₹260",
     image: "photo-1519708227418-c8fd9a32b7a2",
     description: "Crispy golden fish fingers served fresh.",
   },
@@ -46,13 +46,6 @@ const dishes = [
     image: "photo-1488477181946-6428a0291777",
     description: "Traditional Goan layered dessert.",
   },
-  {
-  name: "Chicken Vindaloo",
-  category: "Main Course",
-  price: "₹340",
-  image: "photo-1532550907401-a500c9a57435",
-  description: "A traditional Goan curry with bold spices and rich flavour."
-},
   {
     name: "Chocolate Brownie",
     category: "Desserts",
@@ -279,7 +272,7 @@ const filteredDishes =
 
             <div>
               <span>OPENING HOURS</span>
-              <p>Monday – Sunday<br />10:00 AM – 11:00 PM</p>
+              <p>Monday – Sunday<br />11:00 AM – 10:30 PM</p>
             </div>
 
             <div>
